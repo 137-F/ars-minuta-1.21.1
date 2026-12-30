@@ -1,0 +1,11 @@
+{
+  "parent": "arsminuta:item/ship_in_bottle_empty",
+  "overrides": [
+    {
+      "predicate": {
+        "arsminuta:filled": 1.0
+      },
+      "model": "arsminuta:item/ship_in_bottle_filled"
+    }
+  ]
+}

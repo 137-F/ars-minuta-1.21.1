@@ -1,0 +1,186 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "arsminuta:block/mahogany_plinth",
+    "velvet": "arsminuta:block/velvet_burgundy",
+    "brass": "arsminuta:block/brass_trim",
+    "plaque": "arsminuta:block/brass_plaque",
+    "particle": "arsminuta:block/mahogany_plinth"
+  },
+  "elements": [
+    {
+      "from": [
+        4.2,
+        0,
+        2.8
+      ],
+      "to": [
+        11.8,
+        1.2,
+        13.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#velvet"
+        },
+        "down": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        4.8,
+        1.2,
+        4.3
+      ],
+      "to": [
+        11.2,
+        2.3,
+        5.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        2.0,
+        4.25
+      ],
+      "to": [
+        10.4,
+        2.4,
+        5.45
+      ],
+      "faces": {
+        "up": {
+          "texture": "#brass"
+        },
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        4.8,
+        1.2,
+        10.6
+      ],
+      "to": [
+        11.2,
+        2.3,
+        11.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        },
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        2.0,
+        10.55
+      ],
+      "to": [
+        10.4,
+        2.4,
+        11.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#brass"
+        },
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        0.2,
+        2.62
+      ],
+      "to": [
+        10.0,
+        1.05,
+        2.85
+      ],
+      "faces": {
+        "up": {
+          "texture": "#plaque"
+        },
+        "down": {
+          "texture": "#plaque"
+        },
+        "north": {
+          "texture": "#plaque"
+        },
+        "south": {
+          "texture": "#plaque"
+        },
+        "west": {
+          "texture": "#plaque"
+        },
+        "east": {
+          "texture": "#plaque"
+        }
+      }
+    }
+  ]
+}

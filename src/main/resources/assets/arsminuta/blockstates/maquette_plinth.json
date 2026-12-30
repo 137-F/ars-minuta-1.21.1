@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "arsminuta:block/maquette_plinth_base"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "arsminuta:block/maquette_plinth_rim_north"
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "arsminuta:block/maquette_plinth_rim_south"
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "arsminuta:block/maquette_plinth_rim_west"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "arsminuta:block/maquette_plinth_rim_east"
+      }
+    }
+  ]
+}

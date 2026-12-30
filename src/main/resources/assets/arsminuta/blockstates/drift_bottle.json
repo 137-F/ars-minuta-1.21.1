@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "arsminuta:block/drift_bottle"
+    },
+    "waterlogged=true": {
+      "model": "arsminuta:block/drift_bottle"
+    }
+  }
+}

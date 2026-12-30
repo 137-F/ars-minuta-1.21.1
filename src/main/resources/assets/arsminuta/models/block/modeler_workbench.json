@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "arsminuta:block/workbench_front",
+    "up": "arsminuta:block/workbench_top",
+    "down": "arsminuta:block/mahogany_plinth",
+    "north": "arsminuta:block/workbench_front",
+    "south": "arsminuta:block/workbench_side",
+    "west": "arsminuta:block/workbench_side",
+    "east": "arsminuta:block/workbench_side"
+  }
+}

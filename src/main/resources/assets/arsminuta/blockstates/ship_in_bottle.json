@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "emissive=false,facing=north": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 0
+    },
+    "emissive=false,facing=east": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 90
+    },
+    "emissive=false,facing=south": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 180
+    },
+    "emissive=false,facing=west": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 270
+    },
+    "emissive=true,facing=north": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 0
+    },
+    "emissive=true,facing=east": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 90
+    },
+    "emissive=true,facing=south": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 180
+    },
+    "emissive=true,facing=west": {
+      "model": "arsminuta:block/ship_in_bottle",
+      "y": 270
+    }
+  }
+}

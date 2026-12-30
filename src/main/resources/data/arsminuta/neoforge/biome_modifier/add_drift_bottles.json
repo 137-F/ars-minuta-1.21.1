@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#arsminuta:has_drift_bottles",
+  "features": "arsminuta:drift_bottle",
+  "step": "vegetal_decoration"
+}

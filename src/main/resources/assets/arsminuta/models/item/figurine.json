@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arsminuta:item/figurine_stand",
+    "layer1": "arsminuta:item/figurine_body",
+    "layer2": "arsminuta:item/figurine_accent"
+  }
+}

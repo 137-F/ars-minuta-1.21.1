@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arsminuta:item/naval_hull_wood",
+    "layer1": "arsminuta:item/naval_hull_sail"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "arsminuta:block/modeler_workbench",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "arsminuta:block/modeler_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "arsminuta:block/modeler_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arsminuta:block/modeler_workbench",
+      "y": 270
+    }
+  }
+}

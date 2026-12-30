@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arsminuta:item/master_blueprint_scroll"
+  }
+}

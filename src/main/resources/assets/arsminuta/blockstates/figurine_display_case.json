@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "arsminuta:block/figurine_display_case"
+    },
+    "facing=south": {
+      "model": "arsminuta:block/figurine_display_case",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arsminuta:block/figurine_display_case",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "arsminuta:block/figurine_display_case",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arsminuta:item/diorama_sample_vial",
+    "layer1": "arsminuta:item/diorama_sample_fill"
+  }
+}

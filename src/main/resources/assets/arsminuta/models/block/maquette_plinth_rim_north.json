@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "brass": "arsminuta:block/brass_trim",
+    "plaque": "arsminuta:block/brass_plaque",
+    "particle": "arsminuta:block/brass_trim"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        2.4,
+        0.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
+        },
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0.35,
+        -0.15
+      ],
+      "to": [
+        10.5,
+        1.55,
+        0.05
+      ],
+      "faces": {
+        "up": {
+          "texture": "#plaque"
+        },
+        "down": {
+          "texture": "#plaque"
+        },
+        "north": {
+          "texture": "#plaque"
+        },
+        "south": {
+          "texture": "#plaque"
+        },
+        "west": {
+          "texture": "#plaque"
+        },
+        "east": {
+          "texture": "#plaque"
+        }
+      }
+    }
+  ]
+}
