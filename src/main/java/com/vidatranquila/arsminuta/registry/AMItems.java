@@ -32,6 +32,28 @@ public final class AMItems {
     public static final DeferredHolder<Item, Item> DRIFT_BOTTLE_BLOCK_ITEM = ITEMS.register("drift_bottle",
             () -> new BlockItem(AMBlocks.DRIFT_BOTTLE.get(), new Item.Properties()));
 
+    // Grande Museu Curated Exhibits
+    public static final DeferredHolder<Item, Item> STEAMPUNK_GENIUS = ITEMS.register("steampunk_genius",
+            () -> new BlockItem(AMBlocks.STEAMPUNK_GENIUS.get(), new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<Item, Item> ASTRAL_SENTINEL = ITEMS.register("astral_sentinel",
+            () -> new BlockItem(AMBlocks.ASTRAL_SENTINEL.get(), new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<Item, Item> DRAFTING_PANTOGRAPH = ITEMS.register("drafting_pantograph",
+            () -> new BlockItem(AMBlocks.DRAFTING_PANTOGRAPH.get(), new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<Item, Item> AETHER_COIL_RIFLE = ITEMS.register("aether_coil_rifle",
+            () -> new BlockItem(AMBlocks.AETHER_COIL_RIFLE.get(), new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<Item, Item> CHRONOMETRIC_GLOBE = ITEMS.register("chronometric_globe",
+            () -> new BlockItem(AMBlocks.CHRONOMETRIC_GLOBE.get(), new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<Item, Item> CURATOR_CONSERVATORY_MAQUETTE = ITEMS.register("curator_conservatory_maquette",
+            () -> new BlockItem(AMBlocks.CURATOR_CONSERVATORY_MAQUETTE.get(), new Item.Properties().rarity(Rarity.EPIC)));
+
+    public static final DeferredHolder<Item, Item> SHADOW_THEOREM_MAQUETTE = ITEMS.register("shadow_theorem_maquette",
+            () -> new BlockItem(AMBlocks.SHADOW_THEOREM_MAQUETTE.get(), new Item.Properties().rarity(Rarity.EPIC)));
+
     // Precision Modeler's Tools
     public static final DeferredHolder<Item, Item> MODELER_TWEEZERS = ITEMS.register("modeler_tweezers",
             () -> new MaquetteToolItems.ModelerTweezersItem(new Item.Properties().stacksTo(1)));

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "arsminuta:block/steampunk_genius",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "arsminuta:block/steampunk_genius",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "arsminuta:block/steampunk_genius",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arsminuta:block/steampunk_genius",
+      "y": 270
+    }
+  }
+}

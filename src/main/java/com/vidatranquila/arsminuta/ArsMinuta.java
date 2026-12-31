@@ -62,6 +62,15 @@ public class ArsMinuta {
                         out.accept(AMItems.MODELER_WORKBENCH.get());
                         out.accept(AMItems.SHIP_IN_BOTTLE.get());
 
+                        // Grande Museu Curated Exhibits
+                        out.accept(AMItems.STEAMPUNK_GENIUS.get());
+                        out.accept(AMItems.ASTRAL_SENTINEL.get());
+                        out.accept(AMItems.DRAFTING_PANTOGRAPH.get());
+                        out.accept(AMItems.AETHER_COIL_RIFLE.get());
+                        out.accept(AMItems.CHRONOMETRIC_GLOBE.get());
+                        out.accept(AMItems.CURATOR_CONSERVATORY_MAQUETTE.get());
+                        out.accept(AMItems.SHADOW_THEOREM_MAQUETTE.get());
+
                         // Tools & Supplies
                         out.accept(AMItems.CURATOR_COMPENDIUM.get());
                         out.accept(AMItems.MODELER_TWEEZERS.get());

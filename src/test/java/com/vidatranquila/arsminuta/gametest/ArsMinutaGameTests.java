@@ -249,4 +249,34 @@ public final class ArsMinutaGameTests {
         helper.assertTrue(driftDrops > 0, "GlobalLootModifier never injected Sealed Drift Bottles into shipwreck_treasure");
         helper.succeed();
     }
+
+    @GameTest(template = "empty_test")
+    public static void grandeMuseuExhibitsPlacementAndFacing(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var exhibits = java.util.List.of(
+                AMBlocks.STEAMPUNK_GENIUS.get(),
+                AMBlocks.ASTRAL_SENTINEL.get(),
+                AMBlocks.DRAFTING_PANTOGRAPH.get(),
+                AMBlocks.AETHER_COIL_RIFLE.get(),
+                AMBlocks.CHRONOMETRIC_GLOBE.get(),
+                AMBlocks.CURATOR_CONSERVATORY_MAQUETTE.get(),
+                AMBlocks.SHADOW_THEOREM_MAQUETTE.get()
+        );
+        Direction[] dirs = Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
+        for (int i = 0; i < exhibits.size(); i++) {
+            var block = exhibits.get(i);
+            Direction expected = dirs[i % dirs.length];
+            BlockPos pos = helper.absolutePos(new BlockPos(1 + (i % 4), 2, 1 + (i / 4)));
+            var placed = block.defaultBlockState().setValue(com.vidatranquila.arsminuta.block.MuseumExhibitBlock.FACING, expected);
+            level.setBlockAndUpdate(pos, placed);
+            var actual = level.getBlockState(pos);
+            helper.assertTrue(actual.is(block), "Failed to place exhibit block: " + block);
+            helper.assertTrue(actual.getValue(com.vidatranquila.arsminuta.block.MuseumExhibitBlock.FACING) == expected,
+                    "Exhibit facing mismatch for " + block);
+            var rotated = actual.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+            helper.assertTrue(rotated.getValue(com.vidatranquila.arsminuta.block.MuseumExhibitBlock.FACING) == expected.getClockWise(),
+                    "Exhibit rotation failed for " + block);
+        }
+        helper.succeed();
+    }
 }
