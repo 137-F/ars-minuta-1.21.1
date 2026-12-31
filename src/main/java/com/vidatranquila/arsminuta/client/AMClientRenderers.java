@@ -130,13 +130,30 @@ public final class AMClientRenderers {
 
                 if (!mesh.isEmpty()) {
                     PoseStack.Pose pose = poseStack.last();
-                    VertexConsumer cutoutVc = buffers.getBuffer(Sheets.cutoutBlockSheet());
-                    VertexConsumer transVc = buffers.getBuffer(Sheets.translucentCullBlockSheet());
+                    boolean hasTranslucent = false;
 
+                    // Pass 1: Opaque / cutout micro-blocks (never hold two VertexConsumers from MultiBufferSource at once!)
+                    VertexConsumer cutoutVc = null;
                     for (MicroQuad q : mesh) {
-                        VertexConsumer vc = q.translucent() ? transVc : cutoutVc;
+                        if (q.translucent()) {
+                            hasTranslucent = true;
+                            continue;
+                        }
+                        if (cutoutVc == null) {
+                            cutoutVc = buffers.getBuffer(Sheets.cutoutBlockSheet());
+                        }
                         int light = q.emissive() ? LightTexture.FULL_BRIGHT : packedLight;
-                        emitFace(pose, vc, q, light);
+                        emitFace(pose, cutoutVc, q, light);
+                    }
+
+                    // Pass 2: Translucent micro-blocks (stained glass, resin water, ice)
+                    if (hasTranslucent) {
+                        VertexConsumer transVc = buffers.getBuffer(Sheets.translucentCullBlockSheet());
+                        for (MicroQuad q : mesh) {
+                            if (!q.translucent()) continue;
+                            int light = q.emissive() ? LightTexture.FULL_BRIGHT : packedLight;
+                            emitFace(pose, transVc, q, light);
+                        }
                     }
                 }
             }
@@ -162,28 +179,27 @@ public final class AMClientRenderers {
 
             // Render Victorian Antique Brass Frame, Finial & Bevelled Crystal Cloche when sealed
             if (be.hasCloche()) {
-                VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(MiniatureGeometryHelper.WHITE_TEX));
-                VertexConsumer trans = buffers.getBuffer(RenderType.entityTranslucent(MiniatureGeometryHelper.WHITE_TEX));
                 int brass = 0xFFD4A647;
                 int darkBrass = 0xFF9E7428;
                 float min = 0.015F, max = 0.985F, y0 = 0.125F, y1 = 1.125F, t = 0.018F;
 
-                // 4 slender corner brass pilasters
+                // Pass 1: Solid brass pilasters, cornice & turned Imperial finial
+                VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(MiniatureGeometryHelper.WHITE_TEX));
                 MiniatureGeometryHelper.drawBox(poseStack, solid, min, y0, min, min + t, y1, min + t, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, max - t, y0, min, max, y1, min + t, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, min, y0, max - t, min + t, y1, max, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, max - t, y0, max - t, max, y1, max, brass, packedLight);
 
-                // Top stepped brass cornice crown + central turned Imperial finial
                 MiniatureGeometryHelper.drawBox(poseStack, solid, min, y1 - t, min, max, y1, min + t, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, min, y1 - t, max - t, max, y1, max, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, min, y1 - t, min + t, min + t, y1, max - t, brass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, max - t, y1 - t, min + t, max, y1, max - t, brass, packedLight);
-                // Stepped apex medallion & finial knob
+
                 MiniatureGeometryHelper.drawBox(poseStack, solid, 0.44F, y1, 0.44F, 0.56F, y1 + 0.018F, 0.56F, darkBrass, packedLight);
                 MiniatureGeometryHelper.drawBox(poseStack, solid, 0.475F, y1 + 0.018F, 0.475F, 0.525F, y1 + 0.058F, 0.525F, brass, packedLight);
 
-                // Crystal cloche glass panes + subtle top bevel gleam
+                // Pass 2: Acquire translucent buffer ONLY AFTER all solid draws finish!
+                VertexConsumer trans = buffers.getBuffer(RenderType.entityTranslucent(MiniatureGeometryHelper.WHITE_TEX));
                 MiniatureGeometryHelper.drawBox(poseStack, trans, min + 0.004F, y0, min + 0.004F, max - 0.004F, y1 - 0.004F, max - 0.004F,
                         0x22DCF6FF, packedLight);
             }
@@ -402,25 +418,9 @@ public final class AMClientRenderers {
             poseStack.translate(0.5D, 0.0D, 0.5D);
             poseStack.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
 
-            VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(MiniatureGeometryHelper.WHITE_TEX));
-            VertexConsumer trans = buffers.getBuffer(RenderType.entityTranslucent(MiniatureGeometryHelper.WHITE_TEX));
-
-            // Stage >= 1: Translucent miniature resin sea / clouds inside the bottle with foam crests
-            if (stage >= 1) {
-                int seaTint = stage >= 2 ? ship.seaColor() : be.getSampleType().tint();
-                int translucentSea = FastColor.ARGB32.color(192,
-                        FastColor.ARGB32.red(seaTint), FastColor.ARGB32.green(seaTint), FastColor.ARGB32.blue(seaTint));
-                MiniatureGeometryHelper.drawBox(poseStack, trans, -0.168F, 0.155F, -0.31F, 0.168F, 0.242F, 0.265F,
-                        translucentSea, shipLight);
-                // Subtle bow wake / foam shimmer
-                if (stage >= 2) {
-                    MiniatureGeometryHelper.drawBox(poseStack, trans, -0.09F, 0.240F, -0.25F, 0.09F, 0.247F, 0.18F,
-                            0x48FFFFFF, shipLight);
-                }
-            }
-
-            // Stage >= 2: Miniature Ship / Nautilus / Airship inside the glass
+            // Pass 1 (Solid): Miniature Ship / Nautilus / Airship + Cork & Wax Signet
             if (stage >= 2) {
+                VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(MiniatureGeometryHelper.WHITE_TEX));
                 int brassTrim = 0xFFD8AB4C;
                 if (ship == BottleShipType.BRASS_NAUTILUS) {
                     // Cigar-shaped riveted brass submarine + dorsal raker fin + glowing cyan portholes
@@ -499,16 +499,30 @@ public final class AMClientRenderers {
                         }
                     }
                 }
+
+                // Stage == 4: Natural Cork + Imperial Crimson Sealing Wax with Embossed Gold Signet!
+                if (stage >= 4) {
+                    MiniatureGeometryHelper.drawBox(poseStack, solid, -0.052F, 0.27F, -0.46F, 0.052F, 0.37F, -0.39F,
+                            0xFFB88454, packedLight);
+                    MiniatureGeometryHelper.drawBox(poseStack, solid, -0.066F, 0.255F, -0.495F, 0.066F, 0.385F, -0.445F,
+                            0xFFA82028, packedLight);
+                    MiniatureGeometryHelper.drawBox(poseStack, solid, -0.034F, 0.29F, -0.502F, 0.034F, 0.35F, -0.492F,
+                            0xFFE2B44D, packedLight);
+                }
             }
 
-            // Stage == 4: Natural Cork + Imperial Crimson Sealing Wax with Embossed Gold Signet!
-            if (stage >= 4) {
-                MiniatureGeometryHelper.drawBox(poseStack, solid, -0.052F, 0.27F, -0.46F, 0.052F, 0.37F, -0.39F,
-                        0xFFB88454, packedLight);
-                MiniatureGeometryHelper.drawBox(poseStack, solid, -0.066F, 0.255F, -0.495F, 0.066F, 0.385F, -0.445F,
-                        0xFFA82028, packedLight);
-                MiniatureGeometryHelper.drawBox(poseStack, solid, -0.034F, 0.29F, -0.502F, 0.034F, 0.35F, -0.492F,
-                        0xFFE2B44D, packedLight);
+            // Pass 2 (Translucent): Resin sea & Faceted Blown-Glass Bottle (acquired ONLY AFTER all solid draws finish!)
+            VertexConsumer trans = buffers.getBuffer(RenderType.entityTranslucent(MiniatureGeometryHelper.WHITE_TEX));
+            if (stage >= 1) {
+                int seaTint = stage >= 2 ? ship.seaColor() : be.getSampleType().tint();
+                int translucentSea = FastColor.ARGB32.color(192,
+                        FastColor.ARGB32.red(seaTint), FastColor.ARGB32.green(seaTint), FastColor.ARGB32.blue(seaTint));
+                MiniatureGeometryHelper.drawBox(poseStack, trans, -0.168F, 0.155F, -0.31F, 0.168F, 0.242F, 0.265F,
+                        translucentSea, shipLight);
+                if (stage >= 2) {
+                    MiniatureGeometryHelper.drawBox(poseStack, trans, -0.09F, 0.240F, -0.25F, 0.09F, 0.247F, 0.18F,
+                            0x48FFFFFF, shipLight);
+                }
             }
 
             // Faceted Blown-Glass Bottle: main chamber + tapered shoulder + bottleneck + flanged lip + specular gleam!
@@ -520,7 +534,6 @@ public final class AMClientRenderers {
                     0x42DCF6FF, packedLight);
             MiniatureGeometryHelper.drawBox(poseStack, trans, -0.088F, 0.24F, -0.482F, 0.088F, 0.405F, -0.462F,
                     0x52E8FAFF, packedLight);
-            // Longitudinal crystal highlight strip along upper glass curve
             MiniatureGeometryHelper.drawBox(poseStack, trans, -0.12F, 0.515F, -0.29F, -0.06F, 0.528F, 0.25F,
                     0x4CFFFFFF, packedLight);
 
